@@ -326,8 +326,9 @@ body {
 }
 
 /* ========== 表格 ========== */
-/* 开奖结果列表：突破容器限制，自适应浏览器全宽 */
-.results-card {
+/* 开奖结果列表与走势分析页：突破容器限制，自适应浏览器全宽 */
+.results-card,
+#tab-trend > .card {
     width: 100vw;
     max-width: 100vw;
     position: relative;
@@ -730,6 +731,18 @@ body {
     width: 100%;
     border-collapse: collapse;
     font-size: 0.8rem;
+}
+
+.omit-table + .omit-table {
+    margin-top: 18px;
+}
+
+.omit-table caption {
+    text-align: left;
+    padding: 4px 2px 8px;
+    color: var(--secondary);
+    font-size: 0.85rem;
+    font-weight: 600;
 }
 
 .omit-table th {
