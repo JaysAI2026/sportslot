@@ -4,8 +4,6 @@ const App = {
     // 数据
     data: LOTTERY_DATA,
     filteredData: [],
-    currentPage: 1,
-    pageSize: 15,
     STORAGE_KEY: 'lottery_data_v2',
     lastSyncTime: null,
 
@@ -303,7 +301,6 @@ const App = {
             return true;
         });
 
-        this.currentPage = 1;
         this.renderAll();
     },
 
@@ -312,7 +309,6 @@ const App = {
         document.getElementById('dateFrom').value = '';
         document.getElementById('dateTo').value = '';
         this.filteredData = [...this.data];
-        this.currentPage = 1;
         this.renderAll();
     },
 
@@ -335,22 +331,18 @@ const App = {
         document.getElementById('statLatest').textContent = latestDate;
     },
 
-    // 渲染结果表格
+    // 渲染结果表格（显示全部记录）
     renderResults() {
-        const start = (this.currentPage - 1) * this.pageSize;
-        const end = start + this.pageSize;
-        const pageData = this.filteredData.slice(start, end);
         const tbody = document.getElementById('resultTableBody');
 
         document.getElementById('resultCount').textContent = `共 ${this.filteredData.length} 条`;
 
-        if (pageData.length === 0) {
+        if (this.filteredData.length === 0) {
             tbody.innerHTML = '<tr><td colspan="11" style="padding: 40px; color: #999;">暂无数据</td></tr>';
-            document.getElementById('pagination').innerHTML = '';
             return;
         }
 
-        tbody.innerHTML = pageData.map(d => `
+        tbody.innerHTML = this.filteredData.map(d => `
             <tr>
                 <td><strong>${d.period}</strong></td>
                 <td>${d.date}</td>
@@ -360,58 +352,6 @@ const App = {
                 <td>${d.pool}亿</td>
             </tr>
         `).join('');
-
-        this.renderPagination();
-    },
-
-    // 分页
-    renderPagination() {
-        const totalPages = Math.ceil(this.filteredData.length / this.pageSize);
-        const pagination = document.getElementById('pagination');
-
-        if (totalPages <= 1) {
-            pagination.innerHTML = '';
-            return;
-        }
-
-        let html = '';
-        html += `<button class="page-btn" ${this.currentPage === 1 ? 'disabled' : ''} data-page="${this.currentPage - 1}">‹</button>`;
-
-        const maxVisible = 5;
-        let startPage = Math.max(1, this.currentPage - Math.floor(maxVisible / 2));
-        let endPage = Math.min(totalPages, startPage + maxVisible - 1);
-        if (endPage - startPage < maxVisible - 1) {
-            startPage = Math.max(1, endPage - maxVisible + 1);
-        }
-
-        if (startPage > 1) {
-            html += `<button class="page-btn" data-page="1">1</button>`;
-            if (startPage > 2) html += `<span class="page-info">...</span>`;
-        }
-
-        for (let i = startPage; i <= endPage; i++) {
-            html += `<button class="page-btn ${i === this.currentPage ? 'active' : ''}" data-page="${i}">${i}</button>`;
-        }
-
-        if (endPage < totalPages) {
-            if (endPage < totalPages - 1) html += `<span class="page-info">...</span>`;
-            html += `<button class="page-btn" data-page="${totalPages}">${totalPages}</button>`;
-        }
-
-        html += `<button class="page-btn" ${this.currentPage === totalPages ? 'disabled' : ''} data-page="${this.currentPage + 1}">›</button>`;
-
-        pagination.innerHTML = html;
-
-        pagination.querySelectorAll('.page-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const page = parseInt(btn.dataset.page);
-                if (page >= 1 && page <= totalPages) {
-                    this.currentPage = page;
-                    this.renderResults();
-                    document.querySelector('.tab-content.active').scrollIntoView({ behavior: 'smooth' });
-                }
-            });
-        });
     },
 
     // ========== 走势分析 ==========
