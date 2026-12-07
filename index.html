@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>体育彩票开奖结果统计</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 头部 -->
+        <header class="header">
+            <div class="header-main">
+                <div>
+                    <h1>体育彩票开奖结果统计</h1>
+                    <p class="subtitle">大乐透 · 历史数据 · 走势分析 · 智能选号</p>
+                </div>
+                <div class="header-actions">
+                    <span class="sync-status" id="syncStatus">使用默认数据</span>
+                    <button class="btn btn-refresh" id="btnRefresh" title="拉取最新开奖数据">🔄 刷新数据</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- 导航标签 -->
+        <nav class="tab-nav">
+            <button class="tab-btn active" data-tab="results">开奖结果</button>
+            <button class="tab-btn" data-tab="trend">走势分析</button>
+            <button class="tab-btn" data-tab="pick">智能选号</button>
+            <button class="tab-btn" data-tab="random">随机选号</button>
+        </nav>
+
+        <!-- 开奖结果页 -->
+        <section class="tab-content active" id="tab-results">
+            <div class="card filter-card">
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label>期号搜索</label>
+                        <input type="text" id="searchPeriod" placeholder="如：26073">
+                    </div>
+                    <div class="filter-group">
+                        <label>日期范围</label>
+                        <input type="date" id="dateFrom">
+                        <span>至</span>
+                        <input type="date" id="dateTo">
+                    </div>
+                    <button class="btn btn-primary" id="btnSearch">搜索</button>
+                    <button class="btn btn-secondary" id="btnReset">重置</button>
+                </div>
+            </div>
+
+            <!-- 统计概览 -->
+            <div class="stats-row">
+                <div class="stat-card">
+                    <span class="stat-label">总开奖期数</span>
+                    <span class="stat-value" id="statTotalPeriods">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">一等奖注数</span>
+                    <span class="stat-value" id="statFirstPrize">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">奖池余额</span>
+                    <span class="stat-value" id="statPool">0亿</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">最新开奖</span>
+                    <span class="stat-value" id="statLatest">--</span>
+                </div>
+            </div>
+
+            <!-- 结果列表 -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>开奖结果列表</h3>
+                    <span class="result-count" id="resultCount">共 0 条</span>
+                </div>
+                <div class="table-wrapper">
+                    <table class="result-table">
+                        <thead>
+                            <tr>
+                                <th>期号</th>
+                                <th>开奖日期</th>
+                                <th colspan="5">前区号码</th>
+                                <th colspan="2">后区号码</th>
+                                <th>一等奖</th>
+                                <th>奖池(亿)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultTableBody">
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pagination" id="pagination"></div>
+            </div>
+        </section>
+
+        <!-- 走势分析页 -->
+        <section class="tab-content" id="tab-trend">
+            <div class="card trend-main-card">
+                <div class="card-header">
+                    <h3>大乐透综合走势图</h3>
+                    <div class="trend-controls">
+                        <label>显示</label>
+                        <select id="trendPeriods">
+                            <option value="20">近20期</option>
+                            <option value="30">近30期</option>
+                            <option value="40" selected>近40期</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="trend-scroll-hint">← 左右滑动查看完整走势 →</div>
+                <div class="trend-chart-wrapper">
+                    <div class="trend-chart" id="trendChart"></div>
+                </div>
+                <div class="trend-legend">
+                    <span class="lg-item"><i class="lg-dot hit-front"></i>前区中出</span>
+                    <span class="lg-item"><i class="lg-dot hit-back"></i>后区中出</span>
+                    <span class="lg-item"><i class="lg-dot zone-a"></i>一区 01-12</span>
+                    <span class="lg-item"><i class="lg-dot zone-b"></i>二区 13-24</span>
+                    <span class="lg-item"><i class="lg-dot zone-c"></i>三区 25-35</span>
+                </div>
+            </div>
+
+            <!-- 号码频率 + 遗漏统计 -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>号码频率统计</h3>
+                    <div class="trend-controls">
+                        <label>统计范围</label>
+                        <select id="freqPeriods">
+                            <option value="30">近30期</option>
+                            <option value="40" selected>近40期</option>
+                            <option value="all">全部</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="freq-section">
+                    <div class="freq-subtitle">前区号码 01-35（点击柱状图查看详情）</div>
+                    <div class="freq-chart" id="freqChartFront"></div>
+                </div>
+                <div class="freq-section">
+                    <div class="freq-subtitle">后区号码 01-12</div>
+                    <div class="freq-chart" id="freqChartBack"></div>
+                </div>
+                <div class="freq-legend-row">
+                    <span>🟥 热号(≥均值)</span>
+                    <span>🟦 温号(≥均值×0.5)</span>
+                    <span>⬜ 冷号(&lt;均值×0.5)</span>
+                    <span>📊 红色数字 = 当前遗漏</span>
+                </div>
+            </div>
+
+            <!-- 遗漏详情表 -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>号码遗漏详情表</h3>
+                </div>
+                <div class="omit-table-wrap">
+                    <table class="omit-table" id="omitTable"></table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 智能选号页 -->
+        <section class="tab-content" id="tab-pick">
+            <div class="card">
+                <div class="card-header">
+                    <h3>智能选号 — 基于历史走势</h3>
+                </div>
+                <div class="pick-strategy">
+                    <h4>选择策略</h4>
+                    <div class="strategy-options">
+                        <label class="strategy-option">
+                            <input type="radio" name="strategy" value="hot" checked>
+                            <span class="strategy-name">热号优先</span>
+                            <span class="strategy-desc">选择近期出现频率最高的号码</span>
+                        </label>
+                        <label class="strategy-option">
+                            <input type="radio" name="strategy" value="cold">
+                            <span class="strategy-name">冷号回补</span>
+                            <span class="strategy-desc">选择长期未出的冷门号码</span>
+                        </label>
+                        <label class="strategy-option">
+                            <input type="radio" name="strategy" value="balanced">
+                            <span class="strategy-name">冷热均衡</span>
+                            <span class="strategy-desc">混合热号与冷号，均衡分布</span>
+                        </label>
+                        <label class="strategy-option">
+                            <input type="radio" name="strategy" value="omit">
+                            <span class="strategy-name">遗漏回补</span>
+                            <span class="strategy-desc">选择遗漏期数最多的号码</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="pick-params">
+                    <div class="param-group">
+                        <label>参考期数</label>
+                        <select id="pickRefPeriods">
+                            <option value="30">近30期</option>
+                            <option value="50" selected>近50期</option>
+                            <option value="100">近100期</option>
+                        </select>
+                    </div>
+                    <div class="param-group">
+                        <label>生成注数</label>
+                        <select id="pickCount">
+                            <option value="1">1注</option>
+                            <option value="3">3注</option>
+                            <option value="5" selected>5注</option>
+                            <option value="10">10注</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary btn-lg" id="btnSmartPick">生成智能选号</button>
+                </div>
+                <div class="pick-result" id="smartPickResult">
+                    <p class="placeholder-text">选择策略后点击"生成智能选号"获取推荐号码</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 随机选号页 -->
+        <section class="tab-content" id="tab-random">
+            <div class="card">
+                <div class="card-header">
+                    <h3>随机选号</h3>
+                </div>
+                <div class="random-params">
+                    <div class="param-group">
+                        <label>生成注数</label>
+                        <div class="number-input">
+                            <button class="btn-num" id="decCount">−</button>
+                            <input type="number" id="randomCount" value="5" min="1" max="50" readonly>
+                            <button class="btn-num" id="incCount">+</button>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-lg" id="btnRandom">🎲 随机生成</button>
+                </div>
+                <div class="random-result" id="randomResult">
+                    <p class="placeholder-text">点击"随机生成"获取随机投注号码</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 底部 -->
+        <footer class="footer">
+            <p>⚠ 本程序仅供娱乐参考，不构成投注建议。彩票有风险，投注需谨慎。</p>
+        </footer>
+    </div>
+
+    <!-- Toast 提示 -->
+    <div class="toast" id="toast"></div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
