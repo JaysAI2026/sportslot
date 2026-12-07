@@ -1,0 +1,48 @@
+// ========== 体育彩票历史数据 ==========
+// 大乐透（前区35选5 + 后区12选2）
+// 数据来源：中国体彩网 / 网易彩票 / 东方财富彩票
+// 共40期真实开奖数据（26034期 - 26073期，2026-04-01 至 2026-07-01）
+
+const LOTTERY_DATA = [
+    // 格式: { period: '期号', date: '日期', front: [前区5个], back: [后区2个], firstPrize: 一等奖注数, pool: 奖池(亿) }
+    { period: '26073', date: '2026-07-01', front: [4, 10, 22, 23, 33], back: [2, 12], firstPrize: 6, pool: 7.98 },
+    { period: '26072', date: '2026-06-29', front: [1, 13, 26, 29, 30], back: [9, 11], firstPrize: 5, pool: 8.20 },
+    { period: '26071', date: '2026-06-27', front: [5, 13, 22, 26, 32], back: [2, 3], firstPrize: 1, pool: 7.95 },
+    { period: '26070', date: '2026-06-24', front: [4, 5, 15, 21, 32], back: [2, 11], firstPrize: 1, pool: 7.85 },
+    { period: '26069', date: '2026-06-22', front: [12, 19, 21, 24, 29], back: [3, 10], firstPrize: 8, pool: 7.91 },
+    { period: '26068', date: '2026-06-20', front: [3, 11, 12, 21, 22], back: [6, 10], firstPrize: 4, pool: 8.02 },
+    { period: '26067', date: '2026-06-17', front: [6, 16, 18, 19, 28], back: [7, 11], firstPrize: 6, pool: 7.91 },
+    { period: '26066', date: '2026-06-15', front: [10, 13, 19, 21, 30], back: [4, 5], firstPrize: 3, pool: 8.15 },
+    { period: '26065', date: '2026-06-13', front: [4, 11, 12, 13, 25], back: [4, 8], firstPrize: 2, pool: 8.35 },
+    { period: '26064', date: '2026-06-10', front: [3, 13, 15, 17, 21], back: [2, 7], firstPrize: 5, pool: 8.10 },
+    { period: '26063', date: '2026-06-08', front: [3, 15, 20, 29, 31], back: [1, 12], firstPrize: 3, pool: 8.28 },
+    { period: '26062', date: '2026-06-06', front: [7, 15, 20, 24, 29], back: [4, 10], firstPrize: 7, pool: 8.05 },
+    { period: '26061', date: '2026-06-03', front: [10, 12, 26, 31, 35], back: [2, 12], firstPrize: 4, pool: 8.18 },
+    { period: '26060', date: '2026-06-01', front: [22, 28, 30, 31, 34], back: [1, 5], firstPrize: 37, pool: 7.55 },
+    { period: '26059', date: '2026-05-30', front: [6, 13, 17, 19, 26], back: [7, 8], firstPrize: 3, pool: 8.42 },
+    { period: '26058', date: '2026-05-27', front: [7, 12, 13, 18, 34], back: [1, 5], firstPrize: 5, pool: 8.15 },
+    { period: '26057', date: '2026-05-25', front: [23, 25, 26, 27, 34], back: [4, 10], firstPrize: 2, pool: 8.30 },
+    { period: '26056', date: '2026-05-23', front: [6, 7, 18, 21, 30], back: [1, 5], firstPrize: 6, pool: 8.05 },
+    { period: '26055', date: '2026-05-20', front: [9, 10, 20, 33, 35], back: [4, 11], firstPrize: 8, pool: 7.88 },
+    { period: '26054', date: '2026-05-18', front: [2, 6, 14, 22, 24], back: [8, 11], firstPrize: 3, pool: 8.22 },
+    { period: '26053', date: '2026-05-16', front: [2, 9, 14, 20, 31], back: [5, 9], firstPrize: 14, pool: 7.62 },
+    { period: '26052', date: '2026-05-13', front: [2, 3, 20, 28, 33], back: [2, 12], firstPrize: 4, pool: 7.95 },
+    { period: '26051', date: '2026-05-11', front: [13, 18, 28, 32, 33], back: [2, 11], firstPrize: 3, pool: 7.85 },
+    { period: '26050', date: '2026-05-09', front: [6, 10, 14, 23, 33], back: [8, 10], firstPrize: 6, pool: 7.72 },
+    { period: '26049', date: '2026-05-06', front: [1, 6, 14, 15, 17], back: [2, 3], firstPrize: 6, pool: 7.86 },
+    { period: '26048', date: '2026-05-04', front: [11, 17, 20, 23, 35], back: [1, 10], firstPrize: 7, pool: 7.78 },
+    { period: '26047', date: '2026-05-02', front: [9, 20, 21, 23, 28], back: [6, 11], firstPrize: 3, pool: 7.76 },
+    { period: '26046', date: '2026-04-29', front: [1, 13, 18, 27, 33], back: [4, 7], firstPrize: 6, pool: 8.01 },
+    { period: '26045', date: '2026-04-27', front: [1, 15, 21, 26, 33], back: [4, 7], firstPrize: 4, pool: 7.95 },
+    { period: '26044', date: '2026-04-25', front: [3, 8, 22, 26, 29], back: [7, 10], firstPrize: 8, pool: 7.96 },
+    { period: '26043', date: '2026-04-22', front: [8, 12, 14, 19, 22], back: [11, 12], firstPrize: 2, pool: 7.82 },
+    { period: '26042', date: '2026-04-20', front: [2, 7, 13, 19, 24], back: [3, 8], firstPrize: 5, pool: 7.83 },
+    { period: '26041', date: '2026-04-18', front: [24, 25, 27, 29, 34], back: [2, 6], firstPrize: 3, pool: 7.70 },
+    { period: '26040', date: '2026-04-15', front: [6, 12, 13, 21, 34], back: [8, 9], firstPrize: 6, pool: 7.76 },
+    { period: '26039', date: '2026-04-13', front: [9, 11, 20, 26, 27], back: [6, 9], firstPrize: 4, pool: 7.60 },
+    { period: '26038', date: '2026-04-11', front: [8, 17, 21, 33, 35], back: [6, 7], firstPrize: 2, pool: 7.99 },
+    { period: '26037', date: '2026-04-08', front: [7, 12, 13, 28, 32], back: [6, 8], firstPrize: 3, pool: 7.56 },
+    { period: '26036', date: '2026-04-06', front: [4, 7, 16, 26, 32], back: [5, 8], firstPrize: 5, pool: 7.45 },
+    { period: '26035', date: '2026-04-04', front: [2, 22, 30, 33, 34], back: [8, 12], firstPrize: 2, pool: 7.65 },
+    { period: '26034', date: '2026-04-01', front: [11, 12, 25, 26, 27], back: [8, 11], firstPrize: 4, pool: 7.38 },
+];
