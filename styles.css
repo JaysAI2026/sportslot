@@ -32,6 +32,7 @@ body {
     color: var(--text);
     min-height: 100vh;
     line-height: 1.6;
+    overflow-x: hidden;
 }
 
 .app-container {
@@ -325,12 +326,26 @@ body {
 }
 
 /* ========== 表格 ========== */
+/* 开奖结果列表：突破容器限制，自适应浏览器全宽 */
+.results-card {
+    width: 100vw;
+    max-width: 100vw;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 0;
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
 .table-wrapper {
     overflow-x: auto;
+    width: 100%;
 }
 
 .result-table {
     width: 100%;
+    table-layout: auto;
     border-collapse: collapse;
     font-size: 0.9rem;
 }
