@@ -869,37 +869,31 @@ const App = {
                 `<td class="${oc}">${omit}</td>`;
         };
 
-        let html = '<thead><tr>' +
-            '<th>号码</th><th>次数</th><th>频率</th><th>均遗</th><th>最大遗</th><th>大连</th><th>当遗</th>' +
-            '<th style="background:#e67e22;color:#fff;">号码</th><th>次数</th><th>频率</th><th>均遗</th><th>最大遗</th><th>大连</th><th>当遗</th>' +
-            '<th style="background:#2980b9;color:#fff;">号码</th><th>次数</th><th>频率</th><th>均遗</th><th>最大遗</th><th>大连</th><th>当遗</th>' +
-            '<th style="background:#16a085;color:#fff;">号码</th><th>次数</th><th>频率</th><th>均遗</th><th>最大遗</th><th>大连</th><th>当遗</th>' +
-            '</tr></thead><tbody>';
+        const header = '<thead><tr>' +
+            '<th style="background:#e67e22;">号码</th>' +
+            '<th>次数</th><th>频率</th><th>均遗</th><th>最大遗</th><th>大连</th><th>当遗</th>' +
+            '</tr></thead>';
 
-        // 前区: 一区(01-12) | 二区(13-24) | 三区(25-35) | 后区(01-12)
-        const R = 12;
-        for (let r = 0; r < R; r++) {
-            html += '<tr>';
-            // 一区
-            const n1 = 1 + r;
-            html += renderCell(n1, frontFreq[n1], frontOmit[n1], frontAvgOmit[n1], frontMaxOmit[n1], frontMaxConsec[n1], '#fef5e7');
-            // 二区
-            const n2 = 13 + r;
-            html += renderCell(n2, frontFreq[n2], frontOmit[n2], frontAvgOmit[n2], frontMaxOmit[n2], frontMaxConsec[n2], '#eaf2f8');
-            // 三区
-            if (r < 11) {
-                const n3 = 25 + r;
-                html += renderCell(n3, frontFreq[n3], frontOmit[n3], frontAvgOmit[n3], frontMaxOmit[n3], frontMaxConsec[n3], '#f4ecf7');
-            } else {
-                html += '<td colspan="7" style="background:#f6f6f6;"></td>';
+        const buildRows = (count, freq, omit, avg, maxO, maxC, bgFn) => {
+            let rows = '<tbody>';
+            for (let n = 1; n <= count; n++) {
+                rows += '<tr>' + renderCell(n, freq[n], omit[n], avg[n], maxO[n], maxC[n], bgFn(n)) + '</tr>';
             }
-            // 后区
-            const n4 = 1 + r;
-            html += renderCell(n4, backFreq[n4], backOmit[n4], backAvgOmit[n4], backMaxOmit[n4], backMaxConsec[n4], '#e8f8f5');
-            html += '</tr>';
-        }
+            return rows + '</tbody>';
+        };
 
-        html += '</tbody>';
+        const frontBg = n => n <= 12 ? '#fef5e7' : n <= 24 ? '#eaf2f8' : '#f4ecf7';
+        const backBg = () => '#e8f8f5';
+
+        let html = '<table class="omit-table">' +
+            '<caption>前区号码 01-35</caption>' + header +
+            buildRows(35, frontFreq, frontOmit, frontAvgOmit, frontMaxOmit, frontMaxConsec, frontBg) +
+            '</table>';
+        html += '<table class="omit-table">' +
+            '<caption>后区号码 01-12</caption>' + header +
+            buildRows(12, backFreq, backOmit, backAvgOmit, backMaxOmit, backMaxConsec, backBg) +
+            '</table>';
+
         document.getElementById('omitTable').innerHTML = html;
     },
 
